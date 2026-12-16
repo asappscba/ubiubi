@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ubi_Ubi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  html, body, #mapa { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+  .panel { position: fixed; left: 12px; right: 12px; z-index: 1000; background: rgba(255,255,255,.9);
+    border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  #estado { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #invitacion { top: 25%; text-align: center; }
+  input, button { font-size: 17px; padding: 12px; border-radius: 10px; border: 1px solid #bbb; width: 100%;
+    box-sizing: border-box; margin-top: 8px; }
+  #aceptar { background: #00695c; color: #fff; border: 0; }
+  .foto { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #fff; background: #00695c;
+    color: #fff; font: bold 24px/52px system-ui; text-align: center; object-fit: cover;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="mapa"></div>
+
+<div id="invitacion" class="panel" hidden>
+  <p><strong id="quien"></strong> quiere que veas su ubicación.</p>
+  <p><small>Vos no compartís la tuya. En iPhone, abrí este enlace en Safari antes de aceptar.</small></p>
+  <input id="nombre" placeholder="Tu nombre" maxlength="30">
+  <button id="aceptar">Aceptar</button>
+  <button id="rechazar">No, gracias</button>
+</div>
+
+<div id="estado" class="panel">Cargando…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var mapa = L.map("mapa", { zoomControl: false }).setView([-31.4, -64.19], 12);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: "© OpenStreetMap"
+  }).addTo(mapa);
+
+  function estado(texto) { $("estado").textContent = texto; }
+
+  var token = location.hash.slice(1);
+  if (!/^[A-Za-z0-9]{24}$/.test(token)) { estado("Este enlace está incompleto."); return; }
+
+  var marca = null, dejarDeVer = null, reloj = null, ultimo = null, nombreDueno = "";
+
+  function terminar(texto) {
+    if (dejarDeVer) { dejarDeVer(); dejarDeVer = null; }
+    if (marca) { marca.remove(); marca = null; }
+    ultimo = null;
+    clearInterval(reloj);
+    $("invitacion").hidden = true;
+    estado(texto);
+  }
+
+  function hace(fecha) {
+    var min = Math.floor((Date.now() - fecha.getTime()) / 60000);
+    if (min < 1) return "recién";
+    if (min < 60) return "hace " + min + " min";
+    return "hace " + Math.floor(min / 60) + " h";
+  }
+
+  function escribir() {
+    if (!ultimo) return;
+    var bateria = ultimo.battery != null ? " · batería " + ultimo.battery + "%" : "";
+    estado(nombreDueno + " · " + (ultimo.updatedAt ? hace(ultimo.updatedAt.toDate()) : "recién") + bateria);
+  }
+
+  function icono(datos) {
+    var el = document.createElement(datos.photo ? "img" : "div");
+    el.className = "foto";
+    if (datos.photo) el.src = "data:image/jpeg;base64," + datos.photo;
+    else el.textContent = (datos.name || "?").charAt(0).toUpperCase();
+    return L.divIcon({ html: el, className: "", iconSize: [58, 58], iconAnchor: [29, 29] });
+  }
+
+  function mirar(ref) {
+    if (dejarDeVer) return;
+    estado("Esperando la ubicación de " + nombreDueno + "…");
+    dejarDeVer = ref.collection("live").doc("pos").onSnapshot(function (snap) {
+      var d = snap.data();
+      if (!d) return;
+      var punto = [d.lat, d.lng];
+      if (!marca) { marca = L.marker(punto).addTo(mapa); mapa.setView(punto, 17); }
+      else marca.setLatLng(punto);
+      marca.setIcon(icono(d));
+      ultimo = d;
+      escribir();
+    }, function () { terminar("El permiso terminó."); });
+    reloj = setInterval(escribir, 30000);
+  }
+
+  firebase.initializeApp(window.UBI_CONFIG);
+  firebase.auth().signInAnonymously().then(function (credencial) {
+    var yo = credencial.user.uid;
+    var ref = firebase.firestore().collection("shares").doc(token);
+    var vence = null;
+
+    function responder(status) {
+      var nombre = $("nombre").value.trim();
+      if (status === "accepted" && !nombre) { $("nombre").focus(); return; }
+      ref.update({ status: status, viewerId: yo, viewerName: nombre || "Alguien" })
+        .catch(function () { terminar("Esta invitación ya no está disponible."); });
+    }
+    $("aceptar").onclick = function () { responder("accepted"); };
+    $("rechazar").onclick = function () { responder("rejected"); };
+
+    ref.onSnapshot(function (snap) {
+      var d = snap.data();
+      if (!d) { terminar("Este enlace ya no sirve."); return; }
+      nombreDueno = d.ownerName || "Alguien";
+      $("quien").textContent = nombreDueno;
+      $("invitacion").hidden = d.status !== "pending";
+      if (d.status === "pending") estado("Todavía no respondiste.");
+      else if (d.status === "rejected") terminar("Rechazaste la invitación.");
+      else {
+        var falta = d.viewUntil.toMillis() - Date.now();
+        if (falta <= 0) { terminar("El permiso terminó."); return; }
+        clearTimeout(vence);
+        // setTimeout no admite plazos de más de 24 días.
+        vence = setTimeout(function () { terminar("El permiso terminó."); }, Math.min(falta, 2000000000));
+        mirar(ref);
+      }
+    }, function () { terminar("Este enlace ya no sirve."); });
+  }).catch(function () { estado("No se pudo conectar. Probá de nuevo."); });
+})();
+</script>
+</body>
+</html>
