@@ -10,7 +10,7 @@
   html, body, #mapa { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
   .panel { position: fixed; left: 12px; right: 12px; z-index: 1000; background: rgba(255,255,255,.9);
     border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-  #estado { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #estado { bottom: calc(16px + env(safe-area-inset-bottom)); white-space: pre-line; }
   #invitacion { top: 25%; text-align: center; }
   input, button { font-size: 17px; padding: 12px; border-radius: 10px; border: 1px solid #bbb; width: 100%;
     box-sizing: border-box; margin-top: 8px; }
@@ -52,13 +52,12 @@
   var token = location.hash.slice(1);
   if (!/^[A-Za-z0-9]{24}$/.test(token)) { estado("Este enlace está incompleto."); return; }
 
-  var marca = null, dejarDeVer = null, reloj = null, ultimo = null, nombreDueno = "";
+  var gente = {}, reloj = null, nombreDueno = "";
 
   function terminar(texto) {
-    if (dejarDeVer) { dejarDeVer(); dejarDeVer = null; }
-    if (marca) { marca.remove(); marca = null; }
-    ultimo = null;
+    Object.keys(gente).forEach(dejar);
     clearInterval(reloj);
+    reloj = null;
     $("invitacion").hidden = true;
     estado(texto);
   }
@@ -71,9 +70,26 @@
   }
 
   function escribir() {
-    if (!ultimo) return;
-    var bateria = ultimo.battery != null ? " · batería " + ultimo.battery + "%" : "";
-    estado(nombreDueno + " · " + (ultimo.updatedAt ? hace(ultimo.updatedAt.toDate()) : "recién") + bateria);
+    var renglones = ["pos", "partner"].filter(function (k) { return gente[k] && gente[k].datos; }).map(function (k) {
+      var d = gente[k].datos;
+      var bateria = d.battery != null ? " · batería " + d.battery + "%" : "";
+      return (d.name || nombreDueno) + " · " + (d.updatedAt ? hace(d.updatedAt.toDate()) : "recién") + bateria;
+    });
+    if (renglones.length) estado(renglones.join("\n"));
+  }
+
+  function encuadrar() {
+    var puntos = Object.keys(gente).filter(function (k) { return gente[k].marca; })
+      .map(function (k) { return gente[k].marca.getLatLng(); });
+    if (puntos.length) mapa.fitBounds(L.latLngBounds(puntos), { maxZoom: 17, padding: [60, 60] });
+  }
+
+  function dejar(cual) {
+    var p = gente[cual];
+    if (!p) return;
+    p.cortar();
+    if (p.marca) p.marca.remove();
+    delete gente[cual];
   }
 
   function icono(datos) {
@@ -84,20 +100,29 @@
     return L.divIcon({ html: el, className: "", iconSize: [58, 58], iconAnchor: [29, 29] });
   }
 
-  function mirar(ref) {
-    if (dejarDeVer) return;
-    estado("Esperando la ubicación de " + nombreDueno + "…");
-    dejarDeVer = ref.collection("live").doc("pos").onSnapshot(function (snap) {
+  function mirar(ref, cual) {
+    if (gente[cual]) return;
+    var p = gente[cual] = { marca: null, datos: null, cortar: function () {} };
+    p.cortar = ref.collection("live").doc(cual).onSnapshot(function (snap) {
       var d = snap.data();
-      if (!d) return;
+      if (!d) {
+        if (p.marca) { p.marca.remove(); p.marca = null; }
+        p.datos = null;
+        escribir();
+        return;
+      }
       var punto = [d.lat, d.lng];
-      if (!marca) { marca = L.marker(punto).addTo(mapa); mapa.setView(punto, 17); }
-      else marca.setLatLng(punto);
-      marca.setIcon(icono(d));
-      ultimo = d;
+      var nuevo = !p.marca;
+      if (nuevo) p.marca = L.marker(punto).addTo(mapa);
+      else p.marca.setLatLng(punto);
+      p.marca.setIcon(icono(d));
+      p.datos = d;
+      if (nuevo) encuadrar();
       escribir();
-    }, function () { terminar("El permiso terminó."); });
-    reloj = setInterval(escribir, 30000);
+    }, function () {
+      if (cual === "pos") terminar("El permiso terminó."); else dejar(cual);
+    });
+    if (!reloj) reloj = setInterval(escribir, 30000);
   }
 
   firebase.initializeApp(window.UBI_CONFIG);
@@ -129,7 +154,10 @@
         clearTimeout(vence);
         // setTimeout no admite plazos de más de 24 días.
         vence = setTimeout(function () { terminar("El permiso terminó."); }, Math.min(falta, 2000000000));
-        mirar(ref);
+        if (!gente.pos) estado("Esperando la ubicación de " + nombreDueno + "…");
+        mirar(ref, "pos");
+        if (d.partnerAllowed === true) mirar(ref, "partner");
+        else { dejar("partner"); escribir(); }
       }
     }, function () { terminar("Este enlace ya no sirve."); });
   }).catch(function () { estado("No se pudo conectar. Probá de nuevo."); });
