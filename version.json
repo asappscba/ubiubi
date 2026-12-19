@@ -1,0 +1,7 @@
+{
+    "version":  "0.9",
+    "code":  10,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9/ubiubi-0.9.apk",
+    "sha256":  "8b2dc0d4c8ac5a241e866ae590737d4c98e7e905ff681de09ba8f36cb77c6713",
+    "notes":  "Nuevo: registro de viajes en auto (menú Viajes). La versión ahora se ve al pie del menú."
+}
