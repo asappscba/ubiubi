@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.2",
-    "code":  12,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.2/ubiubi-0.9.2.apk",
-    "sha256":  "a8cc8091f7ee08fcd4a4a4181e58af431acf3d422997841326001f1bc183ba49",
-    "notes":  "Nuevo: cuenta regresiva Registro en: mm:ss cuando estás parado dentro de un viaje. Arreglo en la ventana del auto estacionado y mismo gris en los botones de abajo."
+    "version":  "0.9.3",
+    "code":  13,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.3/ubiubi-0.9.3.apk",
+    "sha256":  "2d96d821818dcc6aea360a4e3e2e5a3b87731f15c5b2a0c66e4ed75d20a9ebb9",
+    "notes":  "Nuevo: el mapa puede girar y quedar rumbo arriba, como un GPS (Configuración \u003e Orientación del mapa). Arreglo de la ventana de Tu auto."
 }
