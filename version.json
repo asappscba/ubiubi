@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.1",
-    "code":  11,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.1/ubiubi-0.9.1.apk",
-    "sha256":  "0adfd791c2701addd7455af69de0a72c728ec94fbd167310421c2ebba9bef8c8",
-    "notes":  "Cada uno guarda su propio auto estacionado y se ve con un botón aparte. Los viajes se cierran a los 1, 2,5, 5 o 10 minutos parado (Configuración)."
+    "version":  "0.9.2",
+    "code":  12,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.2/ubiubi-0.9.2.apk",
+    "sha256":  "a8cc8091f7ee08fcd4a4a4181e58af431acf3d422997841326001f1bc183ba49",
+    "notes":  "Nuevo: cuenta regresiva Registro en: mm:ss cuando estás parado dentro de un viaje. Arreglo en la ventana del auto estacionado y mismo gris en los botones de abajo."
 }
