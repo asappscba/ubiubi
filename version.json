@@ -1,7 +1,7 @@
 {
-    "version":  "0.9",
-    "code":  10,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9/ubiubi-0.9.apk",
-    "sha256":  "8b2dc0d4c8ac5a241e866ae590737d4c98e7e905ff681de09ba8f36cb77c6713",
-    "notes":  "Nuevo: registro de viajes en auto (menú Viajes). La versión ahora se ve al pie del menú."
+    "version":  "0.9.1",
+    "code":  11,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.1/ubiubi-0.9.1.apk",
+    "sha256":  "0adfd791c2701addd7455af69de0a72c728ec94fbd167310421c2ebba9bef8c8",
+    "notes":  "Cada uno guarda su propio auto estacionado y se ve con un botón aparte. Los viajes se cierran a los 1, 2,5, 5 o 10 minutos parado (Configuración)."
 }
