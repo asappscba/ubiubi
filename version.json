@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.4",
-    "code":  14,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.4/ubiubi-0.9.4.apk",
-    "sha256":  "182a814a1096312a39fc4648d89a5b1c60d106bcb4b47c307a921ff0732a8fe1",
-    "notes":  "El mapa y tu marcador ahora se mueven de forma fluida, sin saltos."
+    "version":  "0.9.5",
+    "code":  15,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.5/ubiubi-0.9.5.apk",
+    "sha256":  "c31cb4a5ab9409ea543295e1cee8bcdb7c767cafa713344d26d8b79c45cb5f86",
+    "notes":  "Nuevo: Quiero que nos veamos (menú), para verte con alguien más que tenga la app. La ficha de abajo se desliza y en Viajes se ven los otros viajes."
 }
