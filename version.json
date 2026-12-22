@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.3",
-    "code":  13,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.3/ubiubi-0.9.3.apk",
-    "sha256":  "2d96d821818dcc6aea360a4e3e2e5a3b87731f15c5b2a0c66e4ed75d20a9ebb9",
-    "notes":  "Nuevo: el mapa puede girar y quedar rumbo arriba, como un GPS (Configuración \u003e Orientación del mapa). Arreglo de la ventana de Tu auto."
+    "version":  "0.9.4",
+    "code":  14,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.4/ubiubi-0.9.4.apk",
+    "sha256":  "182a814a1096312a39fc4648d89a5b1c60d106bcb4b47c307a921ff0732a8fe1",
+    "notes":  "El mapa y tu marcador ahora se mueven de forma fluida, sin saltos."
 }
