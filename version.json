@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.6",
-    "code":  16,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.6/ubiubi-0.9.6.apk",
-    "sha256":  "308eb64f414937f0db854c1740b88a6550cfab74f5499db723412aae9b811a9c",
-    "notes":  "Volviendo queda marcado y el otro lo ve en la ficha. Pregunta si borrar el estacionamiento al irte en auto. La pantalla no se apaga con la app a la vista. Arreglo: invitados que quedaban sin datos."
+    "version":  "0.9.7",
+    "code":  17,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.7/ubiubi-0.9.7.apk",
+    "sha256":  "3797532ba47bf4d1c3a63290219fa7fffe1e6d2d7a91f5ef8b6fe4eac713c323",
+    "notes":  "En Viajes, al tocar uno se ven todos abiertos, uno debajo del otro, deslizando."
 }
