@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.7",
-    "code":  17,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.7/ubiubi-0.9.7.apk",
-    "sha256":  "3797532ba47bf4d1c3a63290219fa7fffe1e6d2d7a91f5ef8b6fe4eac713c323",
-    "notes":  "En Viajes, al tocar uno se ven todos abiertos, uno debajo del otro, deslizando."
+    "version":  "0.9.8",
+    "code":  18,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.8/ubiubi-0.9.8.apk",
+    "sha256":  "1099de17bf61ad3fcd0cbf3ed8cc6e0c27101bd202bc7217cd83a98d375eb385",
+    "notes":  "Métricas Uber (se activa en Configuración): km de la jornada, combustible y lectura de capturas de Uber."
 }
