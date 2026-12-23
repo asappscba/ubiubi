@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.11",
-    "code":  21,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.11/ubiubi-0.9.11.apk",
-    "sha256":  "23528bed9c756470ff696f63b5b3202961b12c36bdfaa9f0581be7cb2c5e62b6",
-    "notes":  "Métricas Uber: recupera los viajes en los que se perdía el punto de los km."
+    "version":  "0.9.12",
+    "code":  22,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.12/ubiubi-0.9.12.apk",
+    "sha256":  "8248a57e0cb99e8b12954a091d3beaba55bec11f34933906db0ddc059642e9f9",
+    "notes":  "Métricas Uber: la tabla de la semana va arriba, con viajes y totales. Se leen más viajes."
 }
