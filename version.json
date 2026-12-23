@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.9",
-    "code":  19,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.9/ubiubi-0.9.9.apk",
-    "sha256":  "dd079ed8cd8082990b3a2f771d9c6b9550c8696a505114eb3f66a3a35a408114",
-    "notes":  "Métricas Uber: se corrige la fecha de los resúmenes, se puede cambiar el día y mandar lo que leyó."
+    "version":  "0.9.10",
+    "code":  20,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.10/ubiubi-0.9.10.apk",
+    "sha256":  "39783124986e5a6df6cf811414eb1976e5c16ccc57042d1bd45d8155968b77c0",
+    "notes":  "Métricas Uber: ahora lee todos los viajes de las listas."
 }
