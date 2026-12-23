@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.10",
-    "code":  20,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.10/ubiubi-0.9.10.apk",
-    "sha256":  "39783124986e5a6df6cf811414eb1976e5c16ccc57042d1bd45d8155968b77c0",
-    "notes":  "Métricas Uber: ahora lee todos los viajes de las listas."
+    "version":  "0.9.11",
+    "code":  21,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.11/ubiubi-0.9.11.apk",
+    "sha256":  "23528bed9c756470ff696f63b5b3202961b12c36bdfaa9f0581be7cb2c5e62b6",
+    "notes":  "Métricas Uber: recupera los viajes en los que se perdía el punto de los km."
 }
