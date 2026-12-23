@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.12",
-    "code":  22,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.12/ubiubi-0.9.12.apk",
-    "sha256":  "8248a57e0cb99e8b12954a091d3beaba55bec11f34933906db0ddc059642e9f9",
-    "notes":  "Métricas Uber: la tabla de la semana va arriba, con viajes y totales. Se leen más viajes."
+    "version":  "0.9.13",
+    "code":  23,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.13/ubiubi-0.9.13.apk",
+    "sha256":  "2f2be5a3eca3b70ac9871910eca7ddee8a2eab7d87e00019f95567dd4b5e4fb8",
+    "notes":  "Métricas Uber: lee bien los viajes y los km donde confundía la letra l con el número 1."
 }
