@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.14",
-    "code":  24,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.14/ubiubi-0.9.14.apk",
-    "sha256":  "3b05fd2710e78ec62bf55828b4ca181e2976f7bd359012b048d20b4aa554fa64",
-    "notes":  "Al frenar ya no llega ningún aviso al reloj. La cuenta regresiva se sigue viendo en el mapa."
+    "version":  "0.9.15",
+    "code":  25,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.15/ubiubi-0.9.15.apk",
+    "sha256":  "12ec765df9eef647b3bd4398ed140c9e8b45be5d745d7163ae4d0d7141de2168",
+    "notes":  "Autoencendido: la app se abre sola al subir al auto. Se activa en Configuración."
 }
