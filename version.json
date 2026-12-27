@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.17",
-    "code":  27,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.17/ubiubi-0.9.17.apk",
-    "sha256":  "0412cef77271b6eac2c6eb473dbb64241a8404e7964be324d177cfb82f535a0a",
-    "notes":  "Parte diario en el menú. Menos avisos falsos de salida. Lo de Uber se fue a otra app."
+    "version":  "0.9.18",
+    "code":  28,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.18/ubiubi-0.9.18.apk",
+    "sha256":  "348caec54a882e1b04503fa8d0914bdf076538d7818d2d91ef2dd64a1d5fdfbe",
+    "notes":  "Las invitaciones para mirar desde la web ahora salen con asappscba.com."
 }
