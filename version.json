@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.15",
-    "code":  25,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.15/ubiubi-0.9.15.apk",
-    "sha256":  "12ec765df9eef647b3bd4398ed140c9e8b45be5d745d7163ae4d0d7141de2168",
-    "notes":  "Autoencendido: la app se abre sola al subir al auto. Se activa en Configuración."
+    "version":  "0.9.16",
+    "code":  26,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.16/ubiubi-0.9.16.apk",
+    "sha256":  "eee3faf50097420599bc35bce28d05a388111bc3a3aec7e0c7497bb32763f401",
+    "notes":  "El aviso fijo y su icono vuelven si se borran, sin avisos al frenar."
 }
