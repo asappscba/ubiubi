@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.16",
-    "code":  26,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.16/ubiubi-0.9.16.apk",
-    "sha256":  "eee3faf50097420599bc35bce28d05a388111bc3a3aec7e0c7497bb32763f401",
-    "notes":  "El aviso fijo y su icono vuelven si se borran, sin avisos al frenar."
+    "version":  "0.9.17",
+    "code":  27,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.17/ubiubi-0.9.17.apk",
+    "sha256":  "0412cef77271b6eac2c6eb473dbb64241a8404e7964be324d177cfb82f535a0a",
+    "notes":  "Parte diario en el menú. Menos avisos falsos de salida. Lo de Uber se fue a otra app."
 }
