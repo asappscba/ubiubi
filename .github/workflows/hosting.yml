@@ -1,0 +1,45 @@
+# Copia la página de Ubi_Ubi al hosting propio: https://asappscba.com/ubiubi/
+# Necesita los secretos FTP_SERVIDOR, FTP_USUARIO y FTP_CLAVE (la cuenta FTP tiene que entrar
+# directo a la carpeta ubiubi). Sin secretos no hace nada.
+name: Publicar en el hosting
+
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'config.js', 'version.json', '.github/workflows/hosting.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosting
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir por FTP con cifrado
+        env:
+          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+          USUARIO: ${{ secrets.FTP_USUARIO }}
+          CLAVE: ${{ secrets.FTP_CLAVE }}
+        run: |
+          if [ -z "$SERVIDOR" ] || [ -z "$USUARIO" ] || [ -z "$CLAVE" ]; then
+            echo "::notice::Faltan los secretos FTP_SERVIDOR, FTP_USUARIO y FTP_CLAVE: no se sube nada."
+            exit 0
+          fi
+          # el orden importa: primero lo que la página usa y después la página
+          for f in config.js version.json index.html; do
+            echo "Subiendo $f"
+            curl --silent --show-error --fail --ssl-reqd --retry 3 --user "$USUARIO:$CLAVE" -T "$f" "ftp://$SERVIDOR/$f"
+          done
+          echo "Listo."
+      - name: Si falló, mostrar a qué nombres está el certificado del servidor
+        if: failure()
+        env:
+          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+        run: |
+          echo | timeout 30 openssl s_client -connect "$SERVIDOR:21" -starttls ftp 2>/dev/null \
+            | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName
