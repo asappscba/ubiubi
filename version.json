@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.18",
-    "code":  28,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.18/ubiubi-0.9.18.apk",
-    "sha256":  "348caec54a882e1b04503fa8d0914bdf076538d7818d2d91ef2dd64a1d5fdfbe",
-    "notes":  "Las invitaciones para mirar desde la web ahora salen con asappscba.com."
+    "version":  "0.9.19",
+    "code":  29,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.19/ubiubi-0.9.19.apk",
+    "sha256":  "bf2c2ed34d684cace63f873cf54f5b51f04873ee7eb3dffe7befbe36f4b57514",
+    "notes":  "Los demás se mueven suave en el mapa. Tocá la fila de alguien para seguirlo."
 }
