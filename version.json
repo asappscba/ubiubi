@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.19",
-    "code":  29,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.19/ubiubi-0.9.19.apk",
-    "sha256":  "bf2c2ed34d684cace63f873cf54f5b51f04873ee7eb3dffe7befbe36f4b57514",
-    "notes":  "Los demás se mueven suave en el mapa. Tocá la fila de alguien para seguirlo."
+    "version":  "0.9.20",
+    "code":  30,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.20/ubiubi-0.9.20.apk",
+    "sha256":  "87151fd51f22ad77f36db20fcf0c5fead5ccc3e64ba0a511299c4ebab913616a",
+    "notes":  "Muestra la velocidad de quien viene en auto."
 }
