@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.20",
-    "code":  30,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.20/ubiubi-0.9.20.apk",
-    "sha256":  "87151fd51f22ad77f36db20fcf0c5fead5ccc3e64ba0a511299c4ebab913616a",
-    "notes":  "Muestra la velocidad de quien viene en auto."
+    "version":  "0.9.21",
+    "code":  31,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.21/ubiubi-0.9.21.apk",
+    "sha256":  "d7349e7b7152702685579c04a0c720f4b6e1927fcac37a70e6f125c910a60b7f",
+    "notes":  "Tres lupas de zoom. El estacionamiento se borra solo al irte en auto y queda en el Parte diario."
 }
