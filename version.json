@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.22",
-    "code":  32,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.22/ubiubi-0.9.22.apk",
-    "sha256":  "66e04caeac9c47a4bd4822291f4e4bfe5a5e7d30d3d92cd82e8a7a6acbff0a6b",
-    "notes":  "El panel de abajo ahora flota sobre el mapa, transparente como los botones."
+    "version":  "0.9.23",
+    "code":  33,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.23/ubiubi-0.9.23.apk",
+    "sha256":  "85d355826ed6d383562015f4971aad9d3ad60a2193d5334b167b8f6cb733f075",
+    "notes":  "Tu velocidad arriba a la izquierda, con color de azul a rojo."
 }
