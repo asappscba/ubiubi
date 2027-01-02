@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.21",
-    "code":  31,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.21/ubiubi-0.9.21.apk",
-    "sha256":  "d7349e7b7152702685579c04a0c720f4b6e1927fcac37a70e6f125c910a60b7f",
-    "notes":  "Tres lupas de zoom. El estacionamiento se borra solo al irte en auto y queda en el Parte diario."
+    "version":  "0.9.22",
+    "code":  32,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.22/ubiubi-0.9.22.apk",
+    "sha256":  "66e04caeac9c47a4bd4822291f4e4bfe5a5e7d30d3d92cd82e8a7a6acbff0a6b",
+    "notes":  "El panel de abajo ahora flota sobre el mapa, transparente como los botones."
 }
