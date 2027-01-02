@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.25",
-    "code":  35,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.25/ubiubi-0.9.25.apk",
-    "sha256":  "875745c48e360e74ab2018a213ea63534df6b5c1739a5294b64e87e5cf3141ce",
-    "notes":  "La fila de cada persona se desliza de costado si no entra todo. Llamar queda siempre a la vista."
+    "version":  "0.9.26",
+    "code":  36,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.26/ubiubi-0.9.26.apk",
+    "sha256":  "c01f69aff89e87e73a3aed8e29bea2efa2bdeeaaf5faf08fe9fb685473a9fba2",
+    "notes":  "La persona que seguís queda marcada. Otro toque la suelta."
 }
