@@ -1,7 +1,7 @@
 {
-    "version":  "0.9.24",
-    "code":  34,
-    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.24/ubiubi-0.9.24.apk",
-    "sha256":  "a7fba097a70d73dab06047b5418bc4949df9ea2a5ad6dc10544797122c85be46",
-    "notes":  "Velocímetro a elegir en Configuración: cuadrado, redondo o solo el número."
+    "version":  "0.9.25",
+    "code":  35,
+    "apk":  "https://github.com/asappscba/ubiubi/releases/download/v0.9.25/ubiubi-0.9.25.apk",
+    "sha256":  "875745c48e360e74ab2018a213ea63534df6b5c1739a5294b64e87e5cf3141ce",
+    "notes":  "La fila de cada persona se desliza de costado si no entra todo. Llamar queda siempre a la vista."
 }
